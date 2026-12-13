@@ -7,5 +7,5 @@
 
 ## Admin (/admin)
 Create `.env.local` with `ADMIN_PASSWORD` (12+ characters) and `SESSION_SECRET` (32+ random characters).
-Locally, content is saved to `.data/content.json`. On Vercel, add the two variables, connect an Upstash Redis store (Storage / Marketplace), then redeploy.
+Locally, content is saved to `.data/content.json`. On Vercel, add the two variables, connect a Redis store (Redis sets `REDIS_URL`; Upstash also works), then redeploy.
 Once content is saved, it replaces the defaults in `data/`.
