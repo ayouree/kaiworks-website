@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Gallery } from "@/components/Gallery";
 import { Visual } from "@/components/Sections";
 import { getContent } from "@/lib/content";
 
@@ -42,7 +43,7 @@ export default async function Page({ params }: Props) {
           {(["Problem", "Objectives", "Process", "Challenges", "Outcomes"] as const).filter((k) => !p[`hide${k}`]).map((k) => (
             <section key={k} data-reveal><h2 className="font-display text-3xl">{k}</h2><p className="text-mute">{p.study[k] || "[To be written]"}</p></section>))}
           <section><h2 className="mb-4 font-display text-3xl">Gallery</h2>
-            {p.gallery.length ? p.gallery.map((src) => <img key={src} src={src} alt={`${p.title} gallery image`} className="mb-4 h-auto w-full" />) : <p className="text-mute">[Screenshots to be added]</p>}</section>
+            {p.gallery.length ? <Gallery images={p.gallery} title={p.title} /> : <p className="text-mute">[Screenshots to be added]</p>}</section>
           {related.length > 0 && <section><h2 className="mb-4 text-mute">Related</h2>{related.map((r) => <Link key={r.slug} href={`/projects/${r.slug}`} className="block text-2xl underline">{r.title}</Link>)}</section>}
         </div>
       </div>
