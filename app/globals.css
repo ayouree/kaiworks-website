@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@theme {
+  --color-ink: #080808; --color-surface: #121212; --color-mute: #8a8a8a;
+  --color-paper: #eaeaea; --color-line: #ffffff24;
+  --font-display: "Space Grotesk Variable", sans-serif;
+  --font-sans: "Inter Variable", sans-serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
+  --text-display: clamp(3rem, 11vw, 10rem);
+  --spacing-gutter: clamp(1.25rem, 4vw, 4rem);
+}
+:root { color-scheme: dark; }
+body { background: var(--color-ink); color: var(--color-paper); font-family: var(--font-sans); }
+:focus-visible { outline: 2px solid var(--color-paper); outline-offset: 4px; }
+@layer components {
+  .section { @apply border-t border-line px-gutter py-24 md:py-40; }
+  .h2 { @apply font-display text-5xl font-bold leading-none tracking-tighter md:text-8xl; }
+  .lead { @apply max-w-2xl font-display text-2xl leading-snug md:text-4xl; }
+  .field { @apply mt-1 block w-full border border-line bg-transparent px-3 py-2; }
+  .btn { @apply inline-block border border-current px-6 py-3 transition-colors hover:bg-paper hover:text-ink; }
+}
+@keyframes rise { from { transform: translateY(105%); } }
+@keyframes fade { from { opacity: 0; } }
+.rise { display: block; animation: rise 1s cubic-bezier(.2,.8,.2,1) both; }
+.page { animation: fade .5s ease; }
+@media (prefers-reduced-motion: reduce) { .rise, .page { animation: none; } }
