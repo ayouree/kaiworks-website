@@ -39,7 +39,7 @@ export default async function Page({ params }: Props) {
           <section data-reveal><h2 className="mb-4 text-mute">Overview</h2><p className="lead">{p.description}</p></section>
           <section data-reveal><h2 className="mb-4 text-mute">Features</h2>
             <ul>{p.features.map((f) => <li key={f} className="border-t border-line py-3 text-xl">{f}</li>)}</ul></section>
-          {(["Problem", "Objectives", "Process", "Challenges", "Outcomes"] as const).map((k) => (
+          {(["Problem", "Objectives", "Process", "Challenges", "Outcomes"] as const).filter((k) => !p[`hide${k}`]).map((k) => (
             <section key={k} data-reveal><h2 className="font-display text-3xl">{k}</h2><p className="text-mute">{p.study[k] || "[To be written]"}</p></section>))}
           <section><h2 className="mb-4 font-display text-3xl">Gallery</h2>
             {p.gallery.length ? p.gallery.map((src) => <img key={src} src={src} alt={`${p.title} gallery image`} className="mb-4 h-auto w-full" />) : <p className="text-mute">[Screenshots to be added]</p>}</section>

@@ -10,7 +10,8 @@ export const schema = {
   projectsTitle: "", contactTitle: "", contacts: [{ label: "", href: "" }],
   notFound: { title: "", text: "", button: "" },
   projects: [{ title: "", slug: "", category: "", year: "", description: "", featured: false, features: [""], technologies: [""], thumbnail: "", gallery: [""], repoUrl: "", liveUrl: "",
-    study: { Problem: "", Objectives: "", Process: "", Challenges: "", Outcomes: "" } }],
+    study: { Problem: "", Objectives: "", Process: "", Challenges: "", Outcomes: "" },
+    hideProblem: false, hideObjectives: false, hideProcess: false, hideChallenges: false, hideOutcomes: false }],
 };
 export type Content = typeof schema;
 export type Project = Content["projects"][number];
