@@ -9,10 +9,27 @@ export default async function Home() {
   const c = await getContent();
   return (
     <>
-      <section className="flex min-h-dvh flex-col justify-end px-gutter pb-12 pt-24">
+      <section className="hero-grid flex min-h-dvh flex-col justify-between gap-12 pt-24">
+        <div className="grid gap-10 px-gutter md:grid-cols-12">
+          <p className="rise max-w-xs font-display text-2xl leading-snug md:col-span-4">{c.site.description}</p>
+          <nav aria-label={c.home.worksTitle} className="md:col-span-6 md:col-start-7">
+            <ol>
+              {c.projects.slice(0, 5).map((p, i) => (
+                <li key={p.slug} className={`border-t border-line ${i > 2 ? "hidden md:block" : ""}`}>
+                  <Link href={`/projects/${p.slug}`} data-cursor className="group flex items-baseline gap-4 py-3 transition-colors hover:bg-paper hover:text-ink">
+                    <span className="font-mono text-xs text-mute">0{i + 1}</span>
+                    <span className="font-display text-xl transition-transform group-hover:translate-x-2">{p.title}</span>
+                    <span className="ml-auto hidden text-sm text-mute lg:block">{p.category}</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </div>
+        <div className="px-gutter">
         <h1 className="font-display text-display font-bold leading-[0.9] tracking-tighter">
           {c.home.headline.map((t, i) => (
-            <span key={i} className={`block overflow-hidden pb-2 ${i ? "md:pl-[12vw]" : ""}`}><span className="rise break-words" style={{ animationDelay: `${i * 0.12}s` }}>{t} </span></span>
+            <span key={i} className={`block overflow-hidden pb-[0.2em] -mb-[0.12em] ${i ? "md:pl-[12vw]" : ""}`}><span className="rise break-words" style={{ animationDelay: `${i * 0.12}s` }}>{t} </span></span>
           ))}
         </h1>
         <div className="mt-10 flex flex-col justify-between gap-8 md:flex-row md:items-end">
@@ -20,6 +37,12 @@ export default async function Home() {
           <div className="flex flex-wrap gap-3">
             <Link href="/projects" data-magnetic className="btn">{c.home.primary}</Link>
             <Link href="/contact" data-magnetic className="btn">{c.home.secondary}</Link>
+          </div>
+        </div>
+        </div>
+        <div aria-hidden className="overflow-hidden whitespace-nowrap border-t border-line py-4 font-display text-2xl">
+          <div className="marquee inline-block">
+            {[0, 1].map((n) => <span key={n}>{Array(3).fill([...new Set(c.projects.map((p) => p.category))]).flat().map((t, i) => <span key={i} className="px-6">{t} /</span>)}</span>)}
           </div>
         </div>
       </section>
